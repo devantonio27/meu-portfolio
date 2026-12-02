@@ -10,7 +10,9 @@ type Props = { menuOpen?: boolean; onToggleMenu?: () => void; dark?: boolean };
 export function Header({ menuOpen = false, onToggleMenu, dark = false }: Props) {
   const time = useLocalTime(profile.timezone);
   return (
-    <header className={`absolute inset-x-0 top-0 z-40 ${dark ? "text-white" : "text-graphite"}`}>
+    <header
+      className={`inset-x-0 top-0 z-[50] ${menuOpen ? "fixed" : "absolute"} ${dark ? "text-white" : "text-graphite"}`}
+    >
       <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between px-6 py-6 md:px-12">
         <Link
           to="/"
@@ -38,10 +40,11 @@ export function Header({ menuOpen = false, onToggleMenu, dark = false }: Props) 
           </Button>
           <button
             type="button"
+            data-menu-toggle
             onClick={onToggleMenu}
             aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={menuOpen}
-            className="grid size-11 place-items-center rounded-full bg-graphite text-white"
+            className="grid size-11 place-items-center rounded-full border border-white/12 bg-graphite text-white"
           >
             {menuOpen ? <X size={18} strokeWidth={2.5} /> : <Menu size={18} strokeWidth={2.5} />}
           </button>
