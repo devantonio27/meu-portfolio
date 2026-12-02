@@ -4,7 +4,8 @@ Este arquivo define a identidade visual, a estrutura e a ordem de implementaçã
 
 ## Visão geral
 
-- **O que é:** portfólio pessoal de [SEU NOME], [SUA ESPECIALIDADE].
+- **O que é:** portfólio pessoal de **Antonio Carlos**, Desenvolvedor Web (FullStack + IA), freelancer em Maceió-AL, programando desde 2024.
+- **Repositório:** https://github.com/devantonio27/meu-portfolio (público, branch `main`).
 - **Idioma do conteúdo:** português do Brasil (`<html lang="pt-BR">`).
 - **Referência de design:** "Developer Portfolio Website – Akib Zawayed" (Dribbble). Seguimos o **sistema visual** dele (cores, tipografia, ritmo claro/escuro, componentes e movimento) com **conteúdo 100% próprio**.
 - **Ritmo do site:** seções **claras** (Paper, com brilho pêssego) alternando com seções **escuras** (Night). O laranja é o único acento.
@@ -13,30 +14,83 @@ Este arquivo define a identidade visual, a estrutura e a ordem de implementaçã
 ## Stack e organização
 
 - **Base:** **React Router v7 em modo framework** (roda sobre Vite) + React + TypeScript + **Tailwind CSS v4** (`@tailwindcss/vite`).
-- **Renderização: prerender estático.** Em `react-router.config.ts`, defina `ssr: false` e `prerender` com a lista de rotas: `/` e cada `/projetos/:slug`, gerada a partir de `app/data/projects`. Cada página sai do build como HTML pronto, com o próprio `<title>`, `description` e Open Graph, definidos no `export function meta()` de cada rota. Assim as prévias no LinkedIn, WhatsApp e Slack funcionam. O resultado é um site estático em `build/client`, sem servidor.
-- **Rotas:** home (`/`) e páginas de projeto (`/projetos/:slug`). Dados de cada projeto via `loader` (que roda no build) a partir de `app/data/projects/*.ts`.
+- **Renderização: prerender estático.** Em `react-router.config.ts`, defina `ssr: false` e `prerender` com a lista de rotas: `/` e cada `/projetos/:slug`, gerada a partir de `src/data/projects`. Cada página sai do build como HTML pronto, com o próprio `<title>`, `description` e Open Graph, definidos no `export function meta()` de cada rota. Assim as prévias no LinkedIn, WhatsApp e Slack funcionam. O resultado é um site estático em `build/client`, sem servidor.
+- **Rotas:** home (`/`) e páginas de projeto (`/projetos/:slug`). Dados de cada projeto via `loader` (que roda no build) a partir de `src/data/projects/*.ts`.
 - **Movimento:** `gsap` (ScrollTrigger e SplitText) com `@gsap/react` (`useGSAP`) e `lenis` para a rolagem suave. Sincronize o Lenis com o ScrollTrigger num único provider.
-- **Fontes:** `@fontsource/space-grotesk`, `@fontsource/inter` e `@fontsource/geist-mono`, auto-hospedadas e importadas no `main.tsx`.
+- **Fontes:** `@fontsource/space-grotesk`, `@fontsource/inter` e `@fontsource/geist-mono`, auto-hospedadas e importadas em `src/root.tsx` (o modo framework não tem `main.tsx`).
 - **Ícones:** `lucide-react` para os ícones de traço (setas, menu, fechar, check) com `strokeWidth` de 2 a 2.5. `simple-icons` para os logos oficiais das tecnologias (selos do hero, pílulas de stack, "Construído com"). Não use outras bibliotecas de ícones nem emoji.
 - **Variantes de componentes:** `clsx` + `tailwind-merge`, combinados num helper `cn()` em `src/lib/cn.ts`. Todo componente de UI aceita `className` e o mescla com `cn()`.
 - **Imagens:** `vite-imagetools` para gerar AVIF + WebP em várias larguras. Importe com `?w=480;960;1440&format=avif;webp&as=picture` e renderize com um componente `<Picture>` em `src/components/ui/`. O retrato do hero leva `fetchpriority="high"`; as demais imagens, `loading="lazy"`.
-- **Agendamento e contato:** o botão "Agendar conversa" aponta para [Cal.com ou Calendly — DEFINIR], e o link fica em `src/data/profile.ts`. Se houver formulário de contato, use **Formspree**, com o endpoint em variável de ambiente (`VITE_FORMSPREE_ID`), validação nativa, `label` em todos os campos e mensagens de sucesso e erro acessíveis (`aria-live`).
+- **Agendamento e contato:** o botão "Agendar conversa" aponta para [Cal.com ou Calendly — DEFINIR] (hoje é um `mailto:`), e o link fica em `bookingUrl` no `src/data/profile.ts`. Se houver formulário de contato, use **Formspree**, com o endpoint em variável de ambiente (`VITE_FORMSPREE_ID`), validação nativa, `label` em todos os campos e mensagens de sucesso e erro acessíveis (`aria-live`).
 - **Qualidade de código:** ESLint (config do template Vite + `eslint-plugin-react-hooks` + `eslint-plugin-jsx-a11y`) e Prettier com `prettier-plugin-tailwindcss` para ordenar as classes. Scripts `lint` e `format` no `package.json`. Não faça commit com erros de lint.
 - **Fase 2 (opcional):** `three` para o retrato em pixels do hero.
 - **Deploy:** Vercel, como site estático publicando `build/client`. Imagem de Open Graph de 1200×630 por página em `public/og/`.
 
+Estrutura **real** (o projeto usa `appDirectory: "src"` em `react-router.config.ts`; alias `~/` aponta para `src/`):
+
 ```
 src/
-  main.tsx, App.tsx, index.css        ← tokens (@theme) e estilos base
-  components/ui/                      ← Button, Pill, Eyebrow, MonoLabel, Container
-  components/layout/                  ← Header, Dock, FullscreenMenu, Footer
-  sections/                           ← Hero, About, Expertise, Works, Experience, Process, Reviews, Contact
-  pages/                              ← Home.tsx, Project.tsx
-  data/                               ← profile.ts, projects/*.ts (um arquivo por projeto), experience.ts, stack.ts
-  hooks/                              ← useLenis, useActiveSection, useLocalTime
+  root.tsx, routes.ts, index.css, env.d.ts   ← layout raiz, rotas, tokens (@theme), tipo do ?as=picture
+  routes/                             ← home.tsx, projeto.tsx (meta, loader)
+  components/ui/                      ← Button, Pill, Eyebrow, MonoLabel, Container, Picture, TechBadge, TechPill, BuiltWithCard
+  components/layout/                  ← Header, Dock, FullscreenMenu, Footer, Curtain
+  sections/                           ← Hero, About, Specialty, Works, Experience, Process, Reviews, Contact
+  data/                               ← profile, about, specialty, stack, experience, process, reviews, projects/*.ts
+  hooks/                              ← useLenis (LenisProvider), useActiveSection, useLocalTime
   lib/                                ← cn.ts
-public/images/                        ← retrato.webp, retrato-pb.webp, mockups
+  assets/                             ← imagens importadas via vite-imagetools (retrato-bracos.webp, sobre-notebook.webp, retrato.webp)
+public/images/                        ← cópias das imagens + masters PNG (os PNG não estão no git)
 ```
+
+## Estado atual (atualizado em 2026-12-02)
+
+**Todas as etapas 0 a 11 estão implementadas**, com conteúdo real onde existe e placeholders `[ASSIM]` onde falta. Typecheck, ESLint, Prettier e `npm run build` passam; o prerender gera `/`, `/projetos/projeto-01` e `/projetos/projeto-02`. Cada etapa foi commitada de forma atômica (Conventional Commits em português, com `Co-Authored-By`) e enviada ao `origin/main`.
+
+| Etapa             | Status               | Observação                                                                                                                                    |
+| ----------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 Base            | feito                | React Router v7 framework, Tailwind v4, tokens, Lenis+ScrollTrigger, UI base                                                                  |
+| 1 Hero            | feito                | usa **só** o retrato de braços cruzados (`retrato-bracos.webp`); o retrato antigo foi descartado do hero                                      |
+| 2 Sobre + Números | feito                | foto `sobre-notebook.webp` (já P&B, no lugar do `retrato-pb.webp` provisório); botão "Ver projetos" no lugar de "Ver avaliações"              |
+| 3 Especialização  | feito                | eyebrow "02 — Especialidade"; usa `retrato.webp` no card pequeno                                                                              |
+| 4 Projetos        | feito (placeholders) | 2 projetos; mockups são placeholders `[MOCKUP]`; pilha com `position: sticky` + escala via ScrollTrigger (não usa pin)                        |
+| 5 Estudo de caso  | feito (placeholders) | `/projetos/:slug`                                                                                                                             |
+| 6 Experiência     | feito                | 1 linha real: 2024 — Atual · Desenvolvedor Web · @Freelancer                                                                                  |
+| 7 Processo        | feito                | 4 etapas, pílulas, card "Construído com" (tecnologias do próprio site)                                                                        |
+| 8 Avaliações      | **oculta**           | `Reviews` retorna `null` enquanto `src/data/reviews.ts` estiver vazio. Nunca inventar depoimentos                                             |
+| 9 Contato         | feito                | botão "Agendar conversa" faz `mailto:` até existir Cal.com/Calendly                                                                           |
+| 10 Menu           | feito                | `role="dialog"`, Esc fecha, foco preso (inclui o botão do header), foco volta ao botão; sem item "Avaliações" enquanto a seção estiver oculta |
+| 11 Rodapé         | feito                | links do dock, LinkedIn, GitHub, e-mail, © e hora local                                                                                       |
+
+Transição de cortina entre páginas: `Curtain` usa `useNavigation`. Como os dados do prerender carregam rápido, ela pode aparecer só por um instante; precisa de validação visual.
+
+### Dados reais já definidos (`src/data/`)
+
+- **Nome:** Antonio Carlos · **Handle do logo:** `antonio.dev` · **Cargo:** Desenvolvedor Web · **Empresa:** Freelancer · **Desde:** 2024 · **Cidade:** Maceió-AL · **Especialidade (2ª linha do hero):** "FullStack Web".
+- **E-mail público:** antoniodev2709@gmail.com (o usuário autorizou expor). **GitHub:** github.com/devantonio27. **LinkedIn:** ainda `#` (TODO em `profile.ts`). Só LinkedIn, GitHub e e-mail são exibidos; não adicionar Instagram/Behance.
+- **Números da seção Sobre (fornecidos pelo usuário, não alterar nem inventar outros):** `2024` Início na programação · `Full Stack + IA` Áreas de atuação (laranja) · `21+` Tecnologias e ferramentas · `2+` Anos de estudo e prática.
+- **Stack** (`stack.ts`, 21 itens em 4 grupos): Frontend (HTML5, CSS3, JavaScript, TypeScript, React, Next.js); Backend (Node.js, Fastify, Python, FastAPI, REST APIs); Banco e ferramentas (PostgreSQL, Prisma, Git, GitHub, Docker); IA (LLMs, Gemini API, RAG, Prompt Engineering, Tool Calling). Selos do hero (`heroBadges`) e `builtWith` ficam no mesmo arquivo.
+- **Textos escritos pelo assistente** (editáveis): parágrafo do hero, seção Sobre ("Do primeiro rascunho ao deploy."), parágrafo da Especialidade, descrições do Processo, linha de serviços do Contato.
+
+### Pendências (precisam do usuário)
+
+- Projetos reais em `src/data/projects/` (nome, cliente, ano, plataforma, tags, descrição, URL) e mockups notebook + celular.
+- URL do LinkedIn; link de agenda (Cal.com ou Calendly) em `bookingUrl`; `blogUrl` (hoje `#`).
+- `[PRAZO MÉDIO]` no Contato; depoimentos reais; imagens Open Graph 1200×630 em `public/og/` (as meta tags já apontam para `/og/home.png` e `/og/<slug>.png`).
+- Validar em celular e em tela larga (só foi conferido em ~1090px); rodar Lighthouse (meta: >90) e revisão de acessibilidade.
+- Fase 2 opcional: retrato em pixels com Three.js.
+- Deploy na Vercel (publicar `build/client`).
+
+## Gotchas técnicos (aprendidos na implementação)
+
+- **`cn()` precisa conhecer os tamanhos customizados do tema.** `src/lib/cn.ts` usa `extendTailwindMerge` com `text-hero-name|hero-role|section-xl|section-md|number|menu`; sem isso, `text-orange` apaga o tamanho. Ao criar um novo `--text-*` no `@theme`, adicione-o ali.
+- **ESLint fixo na v9**: `eslint-plugin-jsx-a11y` ainda não suporta a v10.
+- **Sem `vite-tsconfig-paths`**: o Vite resolve o alias com `resolve.tsconfigPaths: true`.
+- **Imagens**: o `vite-imagetools` só processa imagens importadas de `src/` (por isso `src/assets/`). Tipos do `?as=picture` estão em `src/env.d.ts`. Os masters PNG em `public/images/` não são versionados.
+- **`meta()` do React Router v7** recebe `loaderData` (não `data`).
+- **Z-index**: Header `z-[50]` (vira `fixed` com o menu aberto), menu `z-[45]`, Dock `z-50` (não renderiza com o menu aberto), Curtain `z-[60]`. O Dock ganhou borda `white/12` para contraste sobre seções escuras.
+- **Scripts**: `npm run dev` (use `--port` se precisar), `build`, `typecheck` (`react-router typegen && tsc`), `lint`, `format`. Rode `npx prettier --write src` antes de commitar.
+- **Windows/Git Bash**: heredocs muito grandes no Bash tool podem falhar; prefira a ferramenta Write para criar arquivos.
+- **Commits**: atômicos, um por unidade lógica, mensagem em português no padrão `feat:`/`fix:`/`chore:`/`docs:`, terminando com `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`. Não commitar `.env`, `build/`, `.react-router/` nem os PNG masters.
 
 Regras de código:
 
