@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-orange: #fb6007;
+  --color-night: #0b0b0c;
+  --color-graphite: #141414;
+  --color-slate: #5f6567;
+  --color-mist: #a8abac;
+  --color-paper: #e9e9e7;
+  --color-peach: #f8ab7c;
+  --color-warm: #efe5dd;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --shadow-pill: 0 4px 16px rgba(20, 20, 20, 0.08);
+  --shadow-card: 0 10px 40px rgba(20, 20, 20, 0.08);
+
+  --text-hero-name: clamp(60px, 10.4vw, 150px);
+  --text-hero-role: clamp(46px, 8.6vw, 124px);
+  --text-section-xl: clamp(48px, 7vw, 112px);
+  --text-section-md: clamp(32px, 3.6vw, 52px);
+  --text-number: clamp(48px, 5vw, 80px);
+  --text-menu: clamp(40px, 6vw, 88px);
+}
+
+:root {
+  --hero-bg: linear-gradient(180deg, #f4eee9 0%, var(--color-warm) 55%, #eadbd0 100%);
+  --hero-glow: radial-gradient(
+    ellipse 30% 42% at 50% 74%,
+    rgba(251, 96, 7, 0.72) 0%,
+    rgba(248, 171, 124, 0.55) 38%,
+    rgba(248, 171, 124, 0) 72%
+  );
+  --dark-glow: radial-gradient(
+    ellipse 50% 40% at 50% 100%,
+    rgba(251, 96, 7, 0.45),
+    transparent 70%
+  );
+  --line-light: rgba(20, 20, 20, 0.12);
+  --line-dark: rgba(255, 255, 255, 0.12);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-graphite);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Halftone (pontinhos de 7px) — usar só nas áreas de brilho */
+.halftone {
+  background-image: radial-gradient(rgba(20, 20, 20, 0.18) 1px, transparent 1.2px);
+  background-size: 7px 7px;
+}
