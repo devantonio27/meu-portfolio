@@ -12,7 +12,7 @@ export function Dock() {
   return (
     <nav
       aria-label="Navegação principal"
-      className="fixed bottom-7 left-1/2 z-50 -translate-x-1/2 rounded-full bg-graphite p-1"
+      className="fixed bottom-7 left-1/2 z-50 -translate-x-1/2 rounded-full border border-white/12 bg-graphite p-1"
     >
       <ul className="flex items-center">
         {navItems.map(({ id, label }) => (
