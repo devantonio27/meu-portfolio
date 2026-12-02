@@ -2,6 +2,7 @@ import type { Route } from "./+types/home";
 import { profile } from "~/data/profile";
 import { About } from "~/sections/About";
 import { Hero } from "~/sections/Hero";
+import { Specialty } from "~/sections/Specialty";
 
 // eslint-disable-next-line no-empty-pattern
 export function meta({}: Route.MetaArgs) {
@@ -22,6 +23,7 @@ export default function Home() {
     <>
       <Hero />
       <About />
+      <Specialty />
     </>
   );
 }
