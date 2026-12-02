@@ -8,10 +8,13 @@ export const profile = {
   city: "Maceió-AL",
   timezone: "America/Sao_Paulo",
   yearShort: "26",
-  bookingUrl: "#", // [Cal.com ou Calendly — DEFINIR]
-  email: "[email]",
+  bookingUrl: "mailto:antoniodev2709@gmail.com", // trocar por Cal.com/Calendly quando existir
+  email: "antoniodev2709@gmail.com",
   blogUrl: "#",
-  socials: [] as { label: string; href: string }[],
+  socials: [
+    { label: "LinkedIn", href: "#" }, // TODO: colocar a URL real do LinkedIn
+    { label: "GitHub", href: "https://github.com/devantonio27" },
+  ] as { label: string; href: string }[],
 } as const;
 
 export const navItems = [
@@ -28,3 +31,19 @@ export const heroContent = {
   contactLabel: "Entrar em contato",
   projectsLabel: "Ver projetos",
 };
+
+export const contact = {
+  title: "Precisa de um desenvolvedor para o seu projeto?",
+  highlight: "Agende uma conversa.",
+  cta: "Agendar conversa",
+  services: "Sites e aplicações web · APIs · Integrações com IA",
+  terms: "[PRAZO MÉDIO] · O código é seu",
+};
+
+export const menuItems = [
+  { id: "hero", label: "Início" },
+  { id: "sobre", label: "Sobre" },
+  { id: "projetos", label: "Projetos" },
+  { id: "experiencia", label: "Experiência" },
+  { id: "contato", label: "Contato" },
+] as const;

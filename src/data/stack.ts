@@ -14,6 +14,10 @@ import {
   siPrisma,
   siPython,
   siReact,
+  siReactrouter,
+  siTailwindcss,
+  siGreensock,
+  siVite,
   siTypescript,
   type SimpleIcon,
 } from "simple-icons";
@@ -73,4 +77,14 @@ export const heroBadges: Tech[] = [
   { name: "Node.js", icon: siNodedotjs },
   { name: "PostgreSQL", icon: siPostgresql },
   { name: "Python", icon: siPython },
+];
+
+/** Tecnologias usadas neste site, para o card "Construído com". */
+export const builtWith: (Tech & { description: string })[] = [
+  { name: "React", icon: siReact, description: "Interface em componentes." },
+  { name: "TypeScript", icon: siTypescript, description: "Tipagem de ponta a ponta." },
+  { name: "React Router", icon: siReactrouter, description: "Rotas e prerender estático." },
+  { name: "Tailwind CSS", icon: siTailwindcss, description: "Estilos com tokens do design." },
+  { name: "GSAP", icon: siGreensock, description: "Animações e ScrollTrigger." },
+  { name: "Vite", icon: siVite, description: "Build rápido." },
 ];
