@@ -12,7 +12,7 @@ export const profile = {
   email: "antoniodev2709@gmail.com",
   blogUrl: "#",
   socials: [
-    { label: "LinkedIn", href: "#" }, // TODO: colocar a URL real do LinkedIn
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/antonio-carlos-melo-b542a7281/" },
     { label: "GitHub", href: "https://github.com/devantonio27" },
   ] as { label: string; href: string }[],
 } as const;
