@@ -44,22 +44,22 @@ public/images/                        ← cópias das imagens + masters PNG (os 
 
 ## Estado atual (atualizado em 2026-12-02)
 
-**Todas as etapas 0 a 11 estão implementadas**, com conteúdo real onde existe e placeholders `[ASSIM]` onde falta. Typecheck, ESLint, Prettier e `npm run build` passam; o prerender gera `/`, `/projetos/projeto-01` e `/projetos/projeto-02`. Cada etapa foi commitada de forma atômica (Conventional Commits em português, com `Co-Authored-By`) e enviada ao `origin/main`.
+**Todas as etapas 0 a 11 estão implementadas**, com conteúdo real onde existe e placeholders `[ASSIM]` onde falta. Typecheck, ESLint, Prettier e `npm run build` passam; o prerender gera `/`, `/projetos/fitia` e `/projetos/bewear`. Cada etapa foi commitada de forma atômica (Conventional Commits em português, com `Co-Authored-By`) e enviada ao `origin/main`.
 
-| Etapa             | Status               | Observação                                                                                                                                    |
-| ----------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0 Base            | feito                | React Router v7 framework, Tailwind v4, tokens, Lenis+ScrollTrigger, UI base                                                                  |
-| 1 Hero            | feito                | usa **só** o retrato de braços cruzados (`retrato-bracos.webp`); o retrato antigo foi descartado do hero                                      |
-| 2 Sobre + Números | feito                | foto `sobre-notebook.webp` (já P&B, no lugar do `retrato-pb.webp` provisório); botão "Ver projetos" no lugar de "Ver avaliações"              |
-| 3 Especialização  | feito                | eyebrow "02 — Especialidade"; usa `retrato.webp` no card pequeno                                                                              |
-| 4 Projetos        | feito (placeholders) | 2 projetos; mockups são placeholders `[MOCKUP]`; pilha com `position: sticky` + escala via ScrollTrigger (não usa pin)                        |
-| 5 Estudo de caso  | feito (placeholders) | `/projetos/:slug`                                                                                                                             |
-| 6 Experiência     | feito                | 1 linha real: 2024 — Atual · Desenvolvedor Web · @Freelancer                                                                                  |
-| 7 Processo        | feito                | 4 etapas, pílulas, card "Construído com" (tecnologias do próprio site)                                                                        |
-| 8 Avaliações      | **oculta**           | `Reviews` retorna `null` enquanto `src/data/reviews.ts` estiver vazio. Nunca inventar depoimentos                                             |
-| 9 Contato         | feito                | botão "Agendar conversa" faz `mailto:` até existir Cal.com/Calendly                                                                           |
-| 10 Menu           | feito                | `role="dialog"`, Esc fecha, foco preso (inclui o botão do header), foco volta ao botão; sem item "Avaliações" enquanto a seção estiver oculta |
-| 11 Rodapé         | feito                | links do dock, LinkedIn, GitHub, e-mail, © e hora local                                                                                       |
+| Etapa             | Status               | Observação                                                                                                                                                       |
+| ----------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 Base            | feito                | React Router v7 framework, Tailwind v4, tokens, Lenis+ScrollTrigger, UI base                                                                                     |
+| 1 Hero            | feito                | usa **só** o retrato de braços cruzados (`retrato-bracos.webp`); o retrato antigo foi descartado do hero                                                         |
+| 2 Sobre + Números | feito                | foto `sobre-notebook.webp` (já P&B, no lugar do `retrato-pb.webp` provisório); botão "Ver projetos" no lugar de "Ver avaliações"                                 |
+| 3 Especialização  | feito                | eyebrow "02 — Especialidade"; usa `retrato.webp` no card pequeno                                                                                                 |
+| 4 Projetos        | feito (placeholders) | FitIA e Bewear com capas do Figma (`src/data/projects/covers.ts`); textos ainda `[ASSIM]`; pilha com `position: sticky` + escala via ScrollTrigger (não usa pin) |
+| 5 Estudo de caso  | feito (placeholders) | `/projetos/:slug`                                                                                                                                                |
+| 6 Experiência     | feito                | 1 linha real: 2024 — Atual · Desenvolvedor Web · @Freelancer                                                                                                     |
+| 7 Processo        | feito                | 4 etapas, pílulas, card "Construído com" (tecnologias do próprio site)                                                                                           |
+| 8 Avaliações      | **oculta**           | `Reviews` retorna `null` enquanto `src/data/reviews.ts` estiver vazio. Nunca inventar depoimentos                                                                |
+| 9 Contato         | feito                | botão "Agendar conversa" faz `mailto:` até existir Cal.com/Calendly                                                                                              |
+| 10 Menu           | feito                | `role="dialog"`, Esc fecha, foco preso (inclui o botão do header), foco volta ao botão; sem item "Avaliações" enquanto a seção estiver oculta                    |
+| 11 Rodapé         | feito                | links do dock, LinkedIn, GitHub, e-mail, © e hora local                                                                                                          |
 
 Transição de cortina entre páginas: `Curtain` usa `useNavigation`. Como os dados do prerender carregam rápido, ela pode aparecer só por um instante; precisa de validação visual.
 
@@ -73,7 +73,7 @@ Transição de cortina entre páginas: `Curtain` usa `useNavigation`. Como os da
 
 ### Pendências (precisam do usuário)
 
-- Projetos reais em `src/data/projects/` (nome, cliente, ano, plataforma, tags, descrição, URL) e mockups notebook + celular.
+- Dados dos projetos FitIA e Bewear em `src/data/projects/` (cliente, ano, plataforma, tags, descrição, URL). As capas já vêm do Figma.
 - URL do LinkedIn; link de agenda (Cal.com ou Calendly) em `bookingUrl`; `blogUrl` (hoje `#`).
 - `[PRAZO MÉDIO]` no Contato; depoimentos reais; imagens Open Graph 1200×630 em `public/og/` (as meta tags já apontam para `/og/home.png` e `/og/<slug>.png`).
 - Validar em celular e em tela larga (só foi conferido em ~1090px); rodar Lighthouse (meta: >90) e revisão de acessibilidade.

@@ -4,8 +4,10 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { projects } from "~/data/projects";
+import { covers } from "~/data/projects/covers";
 import { Container } from "~/components/ui/Container";
 import { MonoLabel } from "~/components/ui/MonoLabel";
+import { Picture } from "~/components/ui/Picture";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -91,17 +93,22 @@ export function Works() {
                   <MonoLabel className="ml-auto text-mist">{p.year}</MonoLabel>
                 </div>
 
-                {/* Mockup (placeholder até existirem as imagens: notebook + celular) */}
-                <div
-                  aria-hidden
-                  className="relative my-8 grid h-[clamp(240px,38vw,460px)] place-items-center overflow-hidden rounded-[20px] bg-[image:var(--dark-glow)]"
-                >
-                  <div className="relative flex items-end gap-6">
-                    <div className="h-[clamp(140px,22vw,260px)] w-[clamp(220px,34vw,420px)] rounded-2xl border border-white/12 bg-night" />
-                    <div className="h-[clamp(110px,17vw,200px)] w-[clamp(54px,8vw,96px)] rounded-xl border border-white/12 bg-night" />
+                {/* Mockup exportado do Figma; o fundo da imagem é Graphite e o brilho laranja já vem nela */}
+                {covers[p.slug] ? (
+                  <Picture
+                    picture={covers[p.slug].picture}
+                    alt={covers[p.slug].alt}
+                    sizes="(min-width: 1320px) 1144px, calc(100vw - 96px)"
+                    className="my-6 h-auto w-full rounded-[20px] md:my-8"
+                  />
+                ) : (
+                  <div
+                    aria-hidden
+                    className="relative my-8 grid h-[clamp(240px,38vw,460px)] place-items-center rounded-[20px] bg-[image:var(--dark-glow)]"
+                  >
+                    <MonoLabel className="text-mist">[MOCKUP]</MonoLabel>
                   </div>
-                  <MonoLabel className="absolute bottom-4 text-mist">[MOCKUP]</MonoLabel>
-                </div>
+                )}
 
                 <div className="flex flex-col gap-3">
                   <MonoLabel className="text-orange">{p.category}</MonoLabel>
