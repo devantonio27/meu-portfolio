@@ -69,15 +69,25 @@ export default function Projeto({ loaderData }: Route.ComponentProps) {
           ))}
           <div className="flex flex-col gap-2">
             <dt>
-              <MonoLabel className="text-slate">Site</MonoLabel>
+              <MonoLabel className="text-slate">Links</MonoLabel>
             </dt>
-            <dd className="text-sm font-medium">
-              <a
-                href={project.url}
-                className="inline-flex items-center gap-1 underline underline-offset-4"
-              >
-                Visitar <ArrowUpRight size={14} strokeWidth={2.5} aria-hidden />
-              </a>
+            <dd className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
+              {[
+                { href: project.url, label: "Visitar site" },
+                { href: project.repoUrl, label: "Ver código" },
+              ]
+                .filter((l): l is { href: string; label: string } => Boolean(l.href))
+                .map((l) => (
+                  <a
+                    key={l.label}
+                    href={l.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 underline underline-offset-4"
+                  >
+                    {l.label} <ArrowUpRight size={14} strokeWidth={2.5} aria-hidden />
+                  </a>
+                ))}
             </dd>
           </div>
         </dl>
