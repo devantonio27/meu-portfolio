@@ -11,7 +11,7 @@ export const bewear: Project = {
   client: "Projeto autoral",
   year: "2025",
   platform: "E-commerce",
-  url: "https://e-commerce-beewear.vercel.app",
+  url: "https://e-commerce-beewear.vercel.app/",
   repoUrl: "https://github.com/devantonio27/e-commerce-beewear",
   tags: ["Next.js", "PostgreSQL", "Stripe"],
 };

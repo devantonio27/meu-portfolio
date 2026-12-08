@@ -11,6 +11,7 @@ export const fitia: Project = {
   client: "Projeto autoral",
   year: "2026",
   platform: "Web app + IA",
+  url: "https://app.mycoachfit.com.br",
   repoUrl: "https://github.com/devantonio27/Fit-ia",
   tags: ["Next.js", "Fastify", "Gemini API"],
 };
