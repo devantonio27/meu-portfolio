@@ -36,12 +36,16 @@ export function Contact() {
     <section
       ref={root}
       id="contato"
-      className="relative overflow-hidden bg-white py-[clamp(96px,12vw,160px)] text-graphite"
+      className="relative overflow-hidden bg-white pt-[clamp(96px,12vw,160px)] pb-44 text-graphite lg:pb-[clamp(96px,12vw,160px)]"
     >
-      {/* Elemento gráfico laranja saindo pela borda */}
+      {/*
+        Elemento gráfico laranja saindo pela borda.
+        Abaixo de 1024px a seção vira uma coluna só, então a forma fica menor e presa
+        ao canto inferior direito, dentro do espaço reservado pelo pb-44: não toca no texto.
+      */}
       <div
         aria-hidden
-        className="absolute -right-24 -bottom-24 size-[420px] rotate-12 bg-orange lg:-right-16 lg:size-[520px]"
+        className="absolute -right-16 -bottom-28 size-[220px] rotate-12 bg-orange lg:-bottom-24 lg:size-[520px]"
       />
 
       <Container className="relative">

@@ -47,9 +47,15 @@ export function Hero() {
       />
 
       {/* Título */}
-      <div className="relative z-10 flex flex-col items-center pt-32 text-center md:pt-36">
-        <Pill data-reveal="fade" className="mb-6">
-          {profile.role}, {profile.company} · Desenvolvendo desde {profile.since}
+      <div className="relative z-10 flex flex-col items-center px-6 pt-32 text-center md:px-12 md:pt-36">
+        {/* No celular a pílula quebra em duas linhas (no lugar do "·") para não encostar nas margens */}
+        <Pill data-reveal="fade" className="mb-6 max-sm:text-left">
+          <span>
+            {profile.role}, {profile.company}
+            <span className="max-sm:hidden"> · </span>
+            <br className="sm:hidden" />
+            Desenvolvendo desde {profile.since}
+          </span>
         </Pill>
         <h1 data-reveal="title" className="font-display">
           <span className="block overflow-hidden pb-[0.06em]">

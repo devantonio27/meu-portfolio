@@ -25,6 +25,19 @@
   --text-menu: clamp(40px, 6vw, 88px);
 }
 
+/*
+ * Celular (< 640px): o mínimo de 60px do nome não cabia em telas de 360–414px.
+ * Aqui o nome escala com a tela (12vw) e cabe numa linha dentro da margem de 24px;
+ * a especialidade mantém a mesma proporção do desktop (8.6 / 10.4).
+ * A partir de 640px valem os tokens do @theme, sem mudança.
+ */
+@media (width < 40rem) {
+  :root {
+    --text-hero-name: clamp(40px, 12vw, 60px);
+    --text-hero-role: clamp(33px, 9.9vw, 46px);
+  }
+}
+
 :root {
   --hero-bg: linear-gradient(180deg, #f4eee9 0%, var(--color-warm) 55%, #eadbd0 100%);
   --hero-glow: radial-gradient(
