@@ -3,8 +3,6 @@ import {
   siFastapi,
   siGit,
   siGithub,
-  siGooglegemini,
-  siNextdotjs,
   siNodedotjs,
   siPostgresql,
   siPython,
@@ -26,7 +24,6 @@ export const stack: StackGroup[] = [
     items: [
       { name: "TypeScript", icon: siTypescript },
       { name: "React", icon: siReact },
-      { name: "Next.js", icon: siNextdotjs },
     ],
   },
   {
@@ -49,12 +46,7 @@ export const stack: StackGroup[] = [
   },
   {
     title: "Inteligência Artificial",
-    items: [
-      { name: "LLMs" },
-      { name: "Gemini API", icon: siGooglegemini },
-      { name: "RAG" },
-      { name: "Tool Calling" },
-    ],
+    items: [{ name: "LLMs" }, { name: "RAG" }, { name: "Tool Calling" }],
   },
 ];
 
@@ -62,7 +54,6 @@ export const stack: StackGroup[] = [
 export const heroBadges: Tech[] = [
   { name: "TypeScript", icon: siTypescript },
   { name: "React", icon: siReact },
-  { name: "Next.js", icon: siNextdotjs },
   { name: "Node.js", icon: siNodedotjs },
   { name: "PostgreSQL", icon: siPostgresql },
   { name: "Python", icon: siPython },
