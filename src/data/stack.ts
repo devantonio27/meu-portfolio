@@ -1,17 +1,12 @@
 import {
-  siCss,
   siDocker,
   siFastapi,
-  siFastify,
   siGit,
   siGithub,
   siGooglegemini,
-  siHtml5,
-  siJavascript,
   siNextdotjs,
   siNodedotjs,
   siPostgresql,
-  siPrisma,
   siPython,
   siReact,
   siReactrouter,
@@ -29,9 +24,6 @@ export const stack: StackGroup[] = [
   {
     title: "Frontend",
     items: [
-      { name: "HTML5", icon: siHtml5 },
-      { name: "CSS3", icon: siCss },
-      { name: "JavaScript", icon: siJavascript },
       { name: "TypeScript", icon: siTypescript },
       { name: "React", icon: siReact },
       { name: "Next.js", icon: siNextdotjs },
@@ -41,7 +33,6 @@ export const stack: StackGroup[] = [
     title: "Backend",
     items: [
       { name: "Node.js", icon: siNodedotjs },
-      { name: "Fastify", icon: siFastify },
       { name: "Python", icon: siPython },
       { name: "FastAPI", icon: siFastapi },
       { name: "REST APIs" },
@@ -51,7 +42,6 @@ export const stack: StackGroup[] = [
     title: "Banco de dados e ferramentas",
     items: [
       { name: "PostgreSQL", icon: siPostgresql },
-      { name: "Prisma", icon: siPrisma },
       { name: "Git", icon: siGit },
       { name: "GitHub", icon: siGithub },
       { name: "Docker", icon: siDocker },
@@ -63,7 +53,6 @@ export const stack: StackGroup[] = [
       { name: "LLMs" },
       { name: "Gemini API", icon: siGooglegemini },
       { name: "RAG" },
-      { name: "Prompt Engineering" },
       { name: "Tool Calling" },
     ],
   },
