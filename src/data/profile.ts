@@ -1,3 +1,5 @@
+const whatsappUrl = "https://wa.me/5582999527183";
+
 export const profile = {
   name: "Antonio Carlos",
   handle: "antonio.dev",
@@ -8,10 +10,11 @@ export const profile = {
   city: "Maceió-AL",
   timezone: "America/Sao_Paulo",
   yearShort: "26",
-  bookingUrl: "mailto:antoniodev2709@gmail.com", // trocar por Cal.com/Calendly quando existir
   email: "antoniodev2709@gmail.com",
-  /** WhatsApp (82) 9 9952-7183, usado no botão "Vamos conversar" do header */
-  whatsappUrl: "https://wa.me/5582999527183",
+  /** WhatsApp (82) 9 9952-7183: botões "Vamos conversar" e "Agendar conversa" */
+  whatsappUrl,
+  /** "Agendar conversa" (menu e contato): WhatsApp até existir Cal.com/Calendly */
+  bookingUrl: whatsappUrl,
   blogUrl: "#",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/antonio-carlos-melo-b542a7281/" },

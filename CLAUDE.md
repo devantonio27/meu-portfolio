@@ -66,14 +66,14 @@ Transição de cortina entre páginas: `Curtain` usa `useNavigation`. Como os da
 ### Dados reais já definidos (`src/data/`)
 
 - **Nome:** Antonio Carlos · **Handle do logo:** `antonio.dev` · **Cargo:** Desenvolvedor Web · **Empresa:** Freelancer · **Desde:** 2024 · **Cidade:** Maceió-AL · **Especialidade (2ª linha do hero):** "FullStack Web".
-- **E-mail público:** antoniodev2709@gmail.com (o usuário autorizou expor). **GitHub:** github.com/devantonio27. **LinkedIn:** linkedin.com/in/antonio-carlos-melo-b542a7281. Só LinkedIn, GitHub e e-mail são exibidos; não adicionar Instagram/Behance. **WhatsApp:** (82) 9 9952-7183 (`whatsappUrl` = `https://wa.me/5582999527183`, autorizado pelo usuário); o botão "Vamos conversar" do header leva para ele.
+- **E-mail público:** antoniodev2709@gmail.com (o usuário autorizou expor). **GitHub:** github.com/devantonio27. **LinkedIn:** linkedin.com/in/antonio-carlos-melo-b542a7281. Só LinkedIn, GitHub e e-mail são exibidos; não adicionar Instagram/Behance. **WhatsApp:** (82) 9 9952-7183 (`whatsappUrl` = `https://wa.me/5582999527183`, autorizado pelo usuário); os botões "Vamos conversar" (header) e "Agendar conversa" (menu e contato, via `bookingUrl`) levam para ele.
 - **Números da seção Sobre (fornecidos pelo usuário, não alterar nem inventar outros):** `2024` Início na programação · `Full Stack + IA` Áreas de atuação (laranja) · `21+` Tecnologias e ferramentas · `2+` Anos de estudo e prática.
-- **Stack** (`stack.ts`, 21 itens em 4 grupos): Frontend (HTML5, CSS3, JavaScript, TypeScript, React, Next.js); Backend (Node.js, Fastify, Python, FastAPI, REST APIs); Banco e ferramentas (PostgreSQL, Prisma, Git, GitHub, Docker); IA (LLMs, Gemini API, RAG, Prompt Engineering, Tool Calling). Selos do hero (`heroBadges`) e `builtWith` ficam no mesmo arquivo.
+- **Stack** (`stack.ts`, 15 itens em 4 grupos): Frontend (TypeScript, React, Next.js); Backend (Node.js, Python, FastAPI, REST APIs); Banco e ferramentas (PostgreSQL, Git, GitHub, Docker); IA (LLMs, Gemini API, RAG, Tool Calling). O usuário removeu HTML5, CSS3, JavaScript, Fastify, Prisma e Prompt Engineering; não readicionar. Selos do hero (`heroBadges`) e `builtWith` ficam no mesmo arquivo.
 - **Textos escritos pelo assistente** (editáveis): parágrafo do hero, seção Sobre ("Do primeiro rascunho ao deploy."), parágrafo da Especialidade, descrições do Processo, linha de serviços do Contato.
 
 ### Pendências (precisam do usuário)
 
-- Link de agenda (Cal.com ou Calendly) em `bookingUrl`; `blogUrl` (hoje `#`).
+- Link de agenda (Cal.com ou Calendly) em `bookingUrl` (hoje aponta para o WhatsApp); `blogUrl` (hoje `#`).
 - `[PRAZO MÉDIO]` no Contato; depoimentos reais; imagens Open Graph 1200×630 em `public/og/` (as meta tags já apontam para `/og/home.png` e `/og/<slug>.png`).
 - Validar em celular e em tela larga (só foi conferido em ~1090px); rodar Lighthouse (meta: >90) e revisão de acessibilidade.
 - Fase 2 opcional: retrato em pixels com Three.js.
