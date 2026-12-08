@@ -9,11 +9,11 @@ const ids = navItems.map((i) => i.id);
 export function Dock() {
   const active = useActiveSection(ids);
   const item =
-    "flex min-h-11 items-center rounded-full px-4 text-[13px] font-medium transition-colors";
+    "flex min-h-11 items-center rounded-full px-2 text-xs min-[360px]:px-2.5 font-medium whitespace-nowrap transition-colors sm:px-4 sm:text-[13px]";
   return (
     <nav
       aria-label="Navegação principal"
-      className="fixed bottom-7 left-1/2 z-50 -translate-x-1/2 rounded-full border border-white/12 bg-graphite p-1"
+      className="fixed bottom-4 left-1/2 z-50 w-max max-w-[calc(100vw-16px)] -translate-x-1/2 rounded-full border border-white/12 bg-graphite p-1 sm:bottom-7"
     >
       <ul className="flex items-center">
         {navItems.map(({ id, label }) => (
@@ -30,7 +30,8 @@ export function Dock() {
             </a>
           </li>
         ))}
-        <li>
+        {/* No celular o Blog fica só no menu, para o dock caber na tela */}
+        <li className="hidden sm:block">
           <a
             href={profile.blogUrl}
             {...externalProps(profile.blogUrl)}
