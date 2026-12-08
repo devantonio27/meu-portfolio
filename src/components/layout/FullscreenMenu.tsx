@@ -4,6 +4,7 @@ import { useActiveSection } from "~/hooks/useActiveSection";
 import { Button } from "~/components/ui/Button";
 import { MonoLabel } from "~/components/ui/MonoLabel";
 import { cn } from "~/lib/cn";
+import { externalProps } from "~/lib/external";
 
 const ids = menuItems.map((i) => i.id);
 const focusable = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -78,6 +79,7 @@ export function FullscreenMenu({ open, onClose }: Props) {
             <li>
               <a
                 href={profile.blogUrl}
+                {...externalProps(profile.blogUrl)}
                 className="inline-flex min-h-11 items-start font-display text-menu leading-none font-normal hover:text-orange"
               >
                 Blog ↗
@@ -103,6 +105,7 @@ export function FullscreenMenu({ open, onClose }: Props) {
                 <li key={s.label}>
                   <a
                     href={s.href}
+                    {...externalProps(s.href)}
                     className="inline-flex min-h-11 items-center text-lg hover:text-orange"
                   >
                     {s.label} ↗

@@ -4,6 +4,7 @@ import { navItems, profile } from "~/data/profile";
 import { useLocalTime } from "~/hooks/useLocalTime";
 import { Container } from "~/components/ui/Container";
 import { MonoLabel } from "~/components/ui/MonoLabel";
+import { externalProps } from "~/lib/external";
 
 export function Footer() {
   const time = useLocalTime(profile.timezone);
@@ -39,6 +40,7 @@ export function Footer() {
               <li key={l.label}>
                 <a
                   href={l.href}
+                  {...externalProps(l.href)}
                   className="inline-flex min-h-8 items-center gap-1 hover:text-white"
                 >
                   {l.label}

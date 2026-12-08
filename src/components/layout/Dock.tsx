@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { navItems, profile } from "~/data/profile";
 import { useActiveSection } from "~/hooks/useActiveSection";
 import { cn } from "~/lib/cn";
+import { externalProps } from "~/lib/external";
 
 const ids = navItems.map((i) => i.id);
 
@@ -30,7 +31,11 @@ export function Dock() {
           </li>
         ))}
         <li>
-          <a href={profile.blogUrl} className={cn(item, "gap-1 text-white hover:text-mist")}>
+          <a
+            href={profile.blogUrl}
+            {...externalProps(profile.blogUrl)}
+            className={cn(item, "gap-1 text-white hover:text-mist")}
+          >
             Blog <ArrowUpRight size={14} strokeWidth={2.5} aria-hidden />
           </a>
         </li>

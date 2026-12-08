@@ -5,6 +5,7 @@ import { getProject, projects } from "~/data/projects";
 import { Container } from "~/components/ui/Container";
 import { Eyebrow } from "~/components/ui/Eyebrow";
 import { MonoLabel } from "~/components/ui/MonoLabel";
+import { externalProps } from "~/lib/external";
 
 export function loader({ params }: Route.LoaderArgs) {
   const project = getProject(params.slug);
@@ -81,8 +82,7 @@ export default function Projeto({ loaderData }: Route.ComponentProps) {
                   <a
                     key={l.label}
                     href={l.href}
-                    target="_blank"
-                    rel="noreferrer"
+                    {...externalProps(l.href)}
                     className="inline-flex items-center gap-1 underline underline-offset-4"
                   >
                     {l.label} <ArrowUpRight size={14} strokeWidth={2.5} aria-hidden />
