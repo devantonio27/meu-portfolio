@@ -32,7 +32,7 @@ export function Header({ menuOpen = false, onToggleMenu, dark = false }: Props) 
 
         <div className="flex items-center gap-3">
           <Button
-            href={profile.bookingUrl}
+            href={profile.whatsappUrl}
             variant={dark ? "primary-dark" : "primary"}
             className="hidden sm:inline-flex"
           >

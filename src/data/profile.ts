@@ -10,6 +10,8 @@ export const profile = {
   yearShort: "26",
   bookingUrl: "mailto:antoniodev2709@gmail.com", // trocar por Cal.com/Calendly quando existir
   email: "antoniodev2709@gmail.com",
+  /** WhatsApp (82) 9 9952-7183, usado no botão "Vamos conversar" do header */
+  whatsappUrl: "https://wa.me/5582999527183",
   blogUrl: "#",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/antonio-carlos-melo-b542a7281/" },

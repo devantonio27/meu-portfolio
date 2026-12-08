@@ -2,6 +2,7 @@ import type { ComponentProps } from "react";
 import { Link } from "react-router";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "~/lib/cn";
+import { externalProps } from "~/lib/external";
 
 type Variant = "primary" | "primary-dark" | "accent";
 
@@ -49,7 +50,7 @@ export function Button(props: ButtonProps | LinkProps | AnchorProps) {
       ...p
     } = rest as Omit<AnchorProps, keyof CommonProps | "className" | "children">;
     return (
-      <a href={href} className={cls} {...p}>
+      <a href={href} className={cls} {...externalProps(href)} {...p}>
         {content}
       </a>
     );
